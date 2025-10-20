@@ -1,0 +1,138 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <title>FRUTA</title>
+</head>
+<body>
+    
+<canvas id="myCanvas">
+    <!--El elemento HTML canvas se puede utilizar para dibujar gráficos a través de 
+        secuencias de comandos (por lo general JavaScript ).-->
+</canvas>
+
+<!-- Aquí va todo el código de three.js -->
+<!-- script type="importmap" importa las librerías necesarias para three.js-->
+<script type="importmap"> 
+    {
+        "imports":{
+            "three": "./js/three.module.js",
+            "three/OrbitControls": "./js/OrbitControls.js" 
+        }
+}
+</script>
+<script type="module"> 
+//🗃️🗃️ Mandar llamar a la librería
+    import * as THREE from 'three'; 
+    import {OrbitControls} from 'three/OrbitControls';
+    console.log(OrbitControls);
+
+//🕹️🕹️ Renderer - Realiza una conexión entre el código y el canvas
+    var renderer = new THREE.WebGLRenderer({
+    canvas: document.getElementById('myCanvas'), antialias: true,
+    });
+    renderer.setPixelRatio(window.decivePixelRatio);
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setClearColor(0x00FFFF);
+
+
+// 🎬 Creando nueva escena - Es el espacio donde se colocan los objetos
+    var scene = new THREE.Scene();
+
+//🎥🎥 Agregar una cámara de perspectiva
+    var camera = new THREE.PerspectiveCamera(70,window.innerWidth / window.innerHeight,0.1,2000
+      );
+    scene.add(camera);
+
+    //Settings de la cámara
+    camera.position.set(0, 4, 10);
+
+    // Añadiendo los OrbitControls
+    var controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+
+var helper=new THREE.PolarGridHelper(10,16,10,64);
+//scene.add (helper);
+
+// Espacio para colocar los objetos
+//OBJETOS 2D 
+//Plano
+   var geometry02=new THREE.BoxGeometry(80,0.5,80);
+var material01=new THREE.MeshBasicMaterial({color:0x008000, side: THREE.DoubleSide});
+var mesh01=new THREE.Mesh(geometry02,material01);
+scene.add(mesh01);
+//Objetos 
+
+//FRUTA
+//uva1
+var geometry04=new THREE.SphereGeometry(1,19,9);
+var material03=new THREE.MeshBasicMaterial({color:0x9400D3, side: THREE.DoubleSide});
+var mesh05=new THREE.Mesh(geometry04,material03);
+scene.add(mesh05);
+mesh05.position.set(4,7,0);
+//uva2
+var geometry04=new THREE.SphereGeometry(1,19,9);
+var material03=new THREE.MeshBasicMaterial({color:0x9400D3, side: THREE.DoubleSide});
+var mesh05=new THREE.Mesh(geometry04,material03);
+scene.add(mesh05);
+mesh05.position.set(3,7,0);
+//uva3
+var geometry04=new THREE.SphereGeometry(1,19,9);
+var material03=new THREE.MeshBasicMaterial({color:0x9400D3, side: THREE.DoubleSide});
+var mesh05=new THREE.Mesh(geometry04,material03);
+scene.add(mesh05);
+mesh05.position.set(5,7,0);
+//uva4
+var geometry04=new THREE.SphereGeometry(1,19,9);
+var material03=new THREE.MeshBasicMaterial({color:0x9400D3, side: THREE.DoubleSide});
+var mesh05=new THREE.Mesh(geometry04,material03);
+scene.add(mesh05);
+mesh05.position.set(4,7,1);
+//uva5
+var geometry04=new THREE.SphereGeometry(1,19,9);
+var material03=new THREE.MeshBasicMaterial({color:0x9400D3, side: THREE.DoubleSide});
+var mesh05=new THREE.Mesh(geometry04,material03);
+scene.add(mesh05);
+mesh05.position.set(4,7,-1);
+//uva6
+var geometry04=new THREE.SphereGeometry(1,19,9);
+var material03=new THREE.MeshBasicMaterial({color:0x9400D3, side: THREE.DoubleSide});
+var mesh05=new THREE.Mesh(geometry04,material03);
+scene.add(mesh05);
+mesh05.position.set(3,8,1);
+//uva7
+var geometry04=new THREE.SphereGeometry(1,19,9);
+var material03=new THREE.MeshBasicMaterial({color:0x9400D3, side: THREE.DoubleSide});
+var mesh05=new THREE.Mesh(geometry04,material03);
+scene.add(mesh05);
+mesh05.position.set(3,7,2);
+//uva8
+var geometry04=new THREE.SphereGeometry(1,19,9);
+var material03=new THREE.MeshBasicMaterial({color:0x9400D3, side: THREE.DoubleSide});
+var mesh05=new THREE.Mesh(geometry04,material03);
+scene.add(mesh05);
+mesh05.position.set(4,7,2);
+//ramita
+var geometry04=new THREE.CylinderGeometry(1,1,2,16);
+var material04=new THREE.MeshBasicMaterial({color:0x800000, side: THREE.DoubleSide});
+var mesh04=new THREE.Mesh(geometry04,material04);
+scene.add(mesh04);
+mesh04.position.set(4,8,0);
+
+
+//🎰🎰Rendering y animación
+    requestAnimationFrame(render);
+    function render() {
+
+    //🪄🪄 Animación - 
+
+    //🎮🎮Actualización del OrbitControls para generar la suavidad de movimiento
+    controls.update();
+
+    //Llamado para renderizar y volver a llamar a la misma función (render)
+    renderer.render(scene, camera);
+    requestAnimationFrame(render);
+    }
+</script>
+</body>
+</html>

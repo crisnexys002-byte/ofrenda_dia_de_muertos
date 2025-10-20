@@ -1,0 +1,675 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <title>Ofrenda de dia de muertos</title> 
+    <link rel="icon"  type="image/png" href=" ./assets/azucar.jpg"> 
+</head>
+<body>
+    
+<canvas id="myCanvas">
+    <!--El elemento HTML canvas se puede utilizar para dibujar gráficos a través de 
+        secuencias de comandos (por lo general JavaScript ).-->
+</canvas>
+
+<!-- Aquí va todo el código de three.js -->
+<!-- script type="importmap" importa las librerías necesarias para three.js-->
+<script type="importmap"> 
+    {
+        "imports":{
+            "three": "./js/three.module.js",
+            "three/OrbitControls": "./js/OrbitControls.js" 
+        }
+}
+</script>
+<script type="module"> 
+//🗃️🗃️ Mandar llamar a la librería
+    import * as THREE from 'three'; 
+    import {OrbitControls} from 'three/OrbitControls';
+    console.log(OrbitControls);
+import {RoundedBoxGeometry} from "./js/RoundedBoxGeometry.js"
+
+
+import E01 from "./objetos/vaso.js"
+import E02 from "./objetos/veladora.js"
+import E03 from "./objetos/alfombra.js"
+import E04 from "./objetos/calaverita.js"
+import E05 from "./objetos/capilla.js"
+import E06 from "./objetos/copa.js"
+import E07 from "./objetos/faro.js"
+import E08 from "./objetos/flor_cempasuchil.js"
+import E09 from "./objetos/fruta.js"
+import E10 from "./objetos/guitarra.js"
+import E11 from "./objetos/mesa.js"
+import E13 from "./objetos/pan_muerto.js"
+import E14 from "./objetos/plato_mole.js"
+import E16 from "./objetos/vino.js"
+
+
+
+
+
+
+
+//🕹️🕹️ Renderer - Realiza una conexión entre el código y el canvas
+    var renderer = new THREE.WebGLRenderer({
+    canvas: document.getElementById('myCanvas'), antialias: true,
+    });
+    renderer.setPixelRatio(window.decivePixelRatio);
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setClearColor(0xFF6347);
+
+
+    
+
+
+// 🎬 Creando nueva escena - Es el espacio donde se colocan los objetos
+    var scene = new THREE.Scene();
+
+//🎥🎥 Agregar una cámara de perspectiva
+    var camera = new THREE.PerspectiveCamera(70,window.innerWidth / window.innerHeight,0.1,2000
+      );
+    scene.add(camera);
+
+    // Evento para redimensionar el canvas 
+    // Sizes: objeto donde se toman los tamaños interiores 'inner' de la ventana.
+
+    const sizes = {
+        width: window.innerWidth,
+        height: window.innerHeight,
+    };
+
+    // Tomando el 'canvas' mediante el id 'myCanvas' del HTML para cambiar sus dimensiones
+
+    const canvas = document.getElementById('myCanvas');
+
+    // Evento que se ejecutara al redimensionar 'resize' nuestra ventana
+
+    window.addEventListener('resize' , () => {
+
+    //Actualizando los valores del objeto 'sizes' con las medidas internas de la ventana
+
+    sizes.width = window.innerWidth;
+    sizes.height = window.innerHeight;
+
+    // Actualizacion de los valores en la cámara como la relación-aspecto y la 
+    // matriz de proyección 
+
+    camera.aspect = sizes.width / sizes.height;
+    camera.updateProjectionMatrix();
+
+    // Aplicando al render el nuevo tamaño del 'viewport'
+    renderer.setSize(sizes.width, sizes.height);
+    });
+
+
+    //Settings de la cámara
+    camera.position.set(0, 4, 10);
+
+    // Añadiendo los OrbitControls
+    var controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+
+    //var gridHelper = new THREE.GridHelper(50,50,25);
+    //scene.add (gridHelper);
+
+    var helper= new THREE.PolarGridHelper(20,16,20,64);
+    // scene.add(helper);
+
+    //var axesHelper = new THREE.AxesHelper(500);
+    //scene.add (axesHelper);
+
+   //LUCES
+     var ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+     scene.add(ambientLight);
+
+     var light = new THREE.DirectionalLight(0xffffff, 1);
+ light.position.set(10, 10, 10);
+ scene.add(light);
+    
+//ALFOMBRA
+var geometry01 = new THREE.BoxGeometry (800,0.09,800);
+var texture = new THREE.TextureLoader().load("./assets/presentacion.jpeg");
+var material01 = new THREE.MeshLambertMaterial({map:texture});
+var mesh01 = new THREE.Mesh(geometry01,material01);
+scene.add(mesh01);
+mesh01.position.set(5,10,0);
+  
+//Las coordenadas de los objetos 
+//VASOS
+const vaso01 = E01({ x: -110, y: 32, z: -50 });
+scene.add(vaso01);
+
+const vaso02 = E01({ x: -85, y: 32, z: -50 });
+scene.add(vaso02);
+
+const vaso03 = E01({ x: -50, y: 32, z: -50 });
+scene.add(vaso03);
+
+const vaso04 = E01({ x: -10, y: 32, z: -50 });
+scene.add(vaso04);
+
+const vaso05 = E01({ x: 10, y: 32, z: -50 });
+scene.add(vaso05);
+
+const vaso06 = E01({ x: 50, y: 32, z: -50 });
+scene.add(vaso06);
+
+const vaso07 = E01({ x: 85, y: 32, z: -50 });
+scene.add(vaso07);
+
+const vaso08 = E01({ x: 110, y: 32, z: -50 });
+scene.add(vaso08);
+
+//VELADORAS
+const veladora1 = E02({ x: -120, y: 32, z: -43 });
+scene.add(veladora1);
+
+const veladora2 = E02({ x: -100, y: 32, z: -43});
+scene.add(veladora2);
+
+const veladora3 = E02({ x: -80, y: 32, z: -43});
+scene.add(veladora3);
+
+const veladora4 = E02({ x: -60, y: 32, z: -43});
+scene.add(veladora4);
+
+const veladora5 = E02({ x: -40, y: 32, z: -43});
+scene.add(veladora5);
+
+const veladora6 = E02({ x: -20, y: 32, z: -43});
+scene.add(veladora6);
+
+const veladora7 = E02({ x: 0, y: 32, z: -43});
+scene.add(veladora7);
+
+const veladora8 = E02({ x: 20, y: 32, z: -43});
+scene.add(veladora8);
+
+const veladora9 = E02({ x: 40, y: 32, z: -43});
+scene.add(veladora9);
+
+const veladora10 = E02({ x: 60, y: 32, z: -43});
+scene.add(veladora10);
+
+const veladora11 = E02({ x: 80, y: 32, z: -43});
+scene.add(veladora11);
+
+const veladora12 = E02({ x: 100, y: 32, z: -43});
+scene.add(veladora12);
+
+const veladora13 = E02({ x: 120, y: 32, z: -43});
+scene.add(veladora13);
+
+//CALAVERITA
+const calaverita1 = E04({ x: -130, y: 31, z: -60  });
+scene.add(calaverita1);
+
+const calaverita2 = E04({ x: -100, y: 31, z: -60 });
+scene.add(calaverita2);
+
+const calaverita3 = E04({ x: -70, y: 31, z: -60 });
+scene.add(calaverita3);
+
+const calaverita4 = E04({ x: -50, y: 31, z: -60 });
+scene.add(calaverita4);
+
+const calaverita5 = E04({ x: -20, y: 31, z: -60 });
+scene.add(calaverita5);
+
+const calaverita6 = E04({ x: 0, y: 31, z: -60 });
+scene.add(calaverita6);
+
+const calaverita7 = E04({ x: 20, y: 31, z: -60 });
+scene.add(calaverita7);
+
+const calaverita8 = E04({ x: 50, y: 31, z: -60 });
+scene.add(calaverita8);
+
+const calaverita9 = E04({ x: 70, y: 31, z: -60 });
+scene.add(calaverita9);
+
+const calaverita10 = E04({ x: 100, y: 31, z: -60 });
+scene.add(calaverita10);
+
+const calaverita11 = E04({ x: 130, y: 31, z: -60  });
+scene.add(calaverita11);
+
+const calaverita12 = E04({ x: -125, y: 31, z: -50  });
+scene.add(calaverita12);
+
+const calaverita13 = E04({ x: -105, y: 31, z: -50  });
+scene.add(calaverita13);
+
+const calaverita14 = E04({ x: -70, y: 31, z: -50 });
+scene.add(calaverita14);
+
+const calaverita15 = E04({ x: -40, y: 31, z: -50 });
+scene.add(calaverita15);
+
+const calaverita16 = E04({ x: 40, y: 31, z: -50 });
+scene.add(calaverita16);
+
+const calaverita17 = E04({ x: 70, y: 31, z: -50 });
+scene.add(calaverita17);
+
+const calaverita18 = E04({ x: 90, y: 31, z: -50 });
+scene.add(calaverita18);
+
+const calaverita19 = E04({ x: 120, y: 31, z: -50 });
+scene.add(calaverita19);
+
+//Calaveras en techo
+const calaverita20 = E04({ x: -130, y: 61, z: -50 });
+scene.add(calaverita20);
+
+const calaverita21 = E04({ x: -100, y: 61, z: -50 });
+scene.add(calaverita21);
+
+const calaverita22 = E04({ x: -70, y: 61, z: -50 });
+scene.add(calaverita22);
+
+const calaverita23 = E04({ x: -40, y: 61, z: -50 });
+scene.add(calaverita23);
+
+const calaverita24 = E04({ x: -10, y: 61, z: -50 });
+scene.add(calaverita24);
+
+const calaverita25 = E04({ x: 10, y: 61, z: -50 });
+scene.add(calaverita25);
+
+const calaverita26 = E04({ x: 40, y: 61, z: -50 });
+scene.add(calaverita26);
+
+const calaverita27 = E04({ x: 70, y: 61, z: -50 });
+scene.add(calaverita27);
+
+const calaverita28 = E04({ x: 100, y: 61, z: -50 });
+scene.add(calaverita28);
+
+const calaverita29 = E04({ x: 130, y: 61, z: -50 });
+scene.add(calaverita29);
+
+//COPA
+const copa1 = E06({ x: -130, y: 34, z: -50 });
+scene.add(copa1);
+
+const copa2 = E06({ x: 50, y: 34, z: -50 });
+scene.add(copa2);
+
+const copa3 = E06({ x: 10, y: 34.5, z: -50 });
+scene.add(copa3);
+
+
+//FARO
+const faro1 = E07({ x: -140, y: 5, z: 0 });
+scene.add(faro1);
+
+const faro2 = E07({ x: 140, y: 5, z: 0 });
+scene.add(faro2);
+
+const faro3 = E07({ x: -140, y: 5, z: 70 });
+scene.add(faro3);
+
+const faro4 = E07({ x: 140, y: 5, z: 70 });
+scene.add(faro4);
+
+const faro5 = E07({ x: -140, y: 5, z: 140 });
+scene.add(faro5);
+
+const faro6 = E07({ x: 140, y: 5, z: 140 });
+scene.add(faro6);
+
+//FLOR
+const flor1 = E08({ x: -130, y: 50, z: -60 });
+scene.add(flor1);
+
+const flor2 = E08({ x: -120, y: 50, z: -60 });
+scene.add(flor2);
+
+const flor3 = E08({ x: -110, y: 50, z: -60 });
+scene.add(flor3);
+
+const flor4 = E08({ x: -100, y: 50, z: -60 });
+scene.add(flor4);
+
+const flor5 = E08({ x: -90, y: 50, z: -60 });
+scene.add(flor5);
+
+const flor6 = E08({ x: -80, y: 50, z: -60 });
+scene.add(flor6);
+
+const flor7 = E08({ x: -70, y: 50, z: -60 });
+scene.add(flor7);
+
+const flor8 = E08({ x: -60, y: 50, z: -60 });
+scene.add(flor8);
+
+const flor9 = E08({ x: -50, y: 50, z: -60 });
+scene.add(flor9);
+
+const flor10 = E08({ x: -40, y: 50, z: -60 });
+scene.add(flor10);
+
+const flor11 = E08({ x: -30, y: 50, z: -60 });
+scene.add(flor11);
+
+const flor12 = E08({ x: -20, y: 50, z: -60 });
+scene.add(flor12);
+
+const flor13 = E08({ x: -10, y: 50, z: -60 });
+scene.add(flor13);
+
+const flor14 = E08({ x: 0, y: 50, z: -60 });
+scene.add(flor14);
+
+const flor15 = E08({ x: 10, y: 50, z: -60 });
+scene.add(flor15);
+
+const flor16 = E08({ x: 20, y: 50, z: -60 });
+scene.add(flor16);
+
+const flor17 = E08({ x: 30, y: 50, z: -60 });
+scene.add(flor17);
+
+const flor18 = E08({ x: 40, y: 50, z: -60 });
+scene.add(flor18);
+
+const flor19 = E08({ x: 50, y: 50, z: -60 });
+scene.add(flor19);
+
+const flor20 = E08({ x: 60, y: 50, z: -60 });
+scene.add(flor20);
+
+const flor21 = E08({ x: 70, y: 50, z: -60 });
+scene.add(flor21);
+
+const flor22 = E08({ x: 80, y: 50, z: -60 });
+scene.add(flor22);
+
+const flor23 = E08({ x: 90, y: 50, z: -60 });
+scene.add(flor23);
+
+const flor24 = E08({ x: 100, y: 50, z: -60 });
+scene.add(flor24);
+
+const flor25 = E08({ x: 110, y: 50, z: -60 });
+scene.add(flor25);
+
+const flor26 = E08({ x: 120, y: 50, z: -60 });
+scene.add(flor26);
+
+const flor27 = E08({ x: 130, y: 50, z: -60 });
+scene.add(flor27);
+
+const flor28 = E08({ x: -130, y: 27, z: -37 });
+scene.add(flor28);
+
+const flor29 = E08({ x: -120, y: 27, z: -37 });
+scene.add(flor29);
+
+const flor30 = E08({ x: -110,y: 27, z: -37 });
+scene.add(flor30);
+
+const flor31 = E08({ x: -100, y: 27, z: -37 });
+scene.add(flor31);
+
+const flor32 = E08({ x: -90, y: 27, z: -37 });
+scene.add(flor32);
+
+const flor33 = E08({ x: -80, y: 27, z: -37 });
+scene.add(flor33);
+
+const flor34 = E08({ x: -70, y: 27, z: -37});
+scene.add(flor34);
+
+const flor35 = E08({ x: -60, y: 27, z: -37 });
+scene.add(flor35);
+
+const flor36 = E08({ x: -50, y: 27, z: -37 });
+scene.add(flor36);
+
+const flor37 = E08({ x: -40, y: 27, z: -37 });
+scene.add(flor37);
+
+const flor38 = E08({ x: -30, y: 27, z: -37 });
+scene.add(flor38);
+
+const flor39 = E08({ x: -20, y: 27, z: -37 });
+scene.add(flor39);
+
+const flor40 = E08({ x: -10, y: 27, z: -37 });
+scene.add(flor40);
+
+const flor41 = E08({ x: 0, y: 27, z: -37 });
+scene.add(flor41);
+
+const flor42 = E08({ x: 10, y: 27, z: -37 });
+scene.add(flor42);
+
+const flor43 = E08({ x: 20, y: 27, z: -37 });
+scene.add(flor43);
+
+const flor44 = E08({ x: 30, y: 27, z: -37 });
+scene.add(flor44);
+
+const flor45 = E08({ x: 40, y: 27, z: -37 });
+scene.add(flor45);
+
+const flor46 = E08({ x: 50, y: 27, z: -37 });
+scene.add(flor46);
+
+const flor47 = E08({ x: 60, y: 27, z: -37 });
+scene.add(flor47);
+
+const flor48 = E08({ x: 70, y: 27, z: -37 });
+scene.add(flor48);
+
+const flor49 = E08({ x: 80, y: 27, z: -37 });
+scene.add(flor49);
+
+const flor50 = E08({ x: 90, y: 27, z: -37 });
+scene.add(flor50);
+
+const flor51 = E08({ x: 100, y: 27, z: -37 });
+scene.add(flor51);
+
+const flor52 = E08({ x: 110, y: 27, z: -37 });
+scene.add(flor52);
+
+const flor53 = E08({ x: 120, y: 27, z: -37 });
+scene.add(flor53);
+
+const flor54 = E08({ x: 130,y: 27, z: -37 });
+scene.add(flor54);
+
+const flor55 = E08({ x: -130,y: 58, z: -5 });
+scene.add(flor55);
+
+const flor56 = E08({ x: -50,y: 58, z: -5 });
+scene.add(flor56);
+
+const flor57 = E08({ x: 50,y: 58, z: -5 });
+scene.add(flor57);
+
+const flor58 = E08({ x: 130,y: 58, z: -5 });
+scene.add(flor58);
+
+//FRUTA
+const fruta1 = E09({ x: -120, y: 25, z: -50 });
+scene.add(fruta1);
+
+const fruta2 = E09({ x: -100, y: 25, z: -50 });
+scene.add(fruta2);
+
+const fruta3 = E09({ x: -80, y: 25, z: -50 });
+scene.add(fruta3);
+
+
+//GUITARRA
+const guitarra1 = E10({ x: -110, y: 31, z: -62 });
+scene.add(guitarra1);
+guitarra1.rotation.y = -1;
+
+const guitarra2 = E10({ x: -90, y: 31, z: -62 });
+scene.add(guitarra2);
+guitarra2.rotation.y = -1;
+
+const guitarra3 = E10({ x: -30, y:31, z: -62 });
+scene.add(guitarra3);
+guitarra3.rotation.y = -1;
+
+const guitarra4 = E10({ x: 30, y:31, z: -62 });
+scene.add(guitarra4);
+guitarra4.rotation.y = -1;
+
+const guitarra5 = E10({ x: 110, y: 31, z: -62 });
+scene.add(guitarra5);
+guitarra5.rotation.y = -1;
+
+const guitarra6 = E10({ x: 90, y: 31, z: -62 });
+scene.add(guitarra6);
+guitarra6.rotation.y=-1;
+
+//MESA
+const mesa1 = E11({ x: 0, y: 10, z: -20 });
+scene.add(mesa1);
+
+const mesa2 = E11({ x: 90, y: 10, z: -20 });
+scene.add(mesa2);
+
+const mesa3 = E11({ x: -90, y: 10, z: -20 });
+scene.add(mesa3);
+
+
+
+//const ofrenda1 = E12({ x: -240, y: 10, z: -20 });
+//scene.add(ofrenda1);
+
+//const ofrenda2 = E12({ x: 220, y: 10, z: 0 });
+//scene.add(ofrenda2);
+
+//const ofrenda3 = E12({ x: 240, y: 10, z: 20 });
+//scene.add(ofrenda3);
+
+
+//PAN
+const pan1 = E13({ x: -60, y: 27, z: -50 });
+scene.add(pan1);
+
+const pan2 = E13({ x: 40, y: 27, z: -50 });
+scene.add(pan2);
+
+const pan3 = E13({ x: 60, y: 27, z: 2-50 });
+scene.add(pan3);
+
+
+//PLATO
+const plato1 = E14({ x: -80, y: 32, z: -40 });
+scene.add(plato1);
+
+const plato2 = E14({ x: 60, y: 32, z: -40 });
+scene.add(plato2);
+
+const plato3 = E14({ x: 80, y: 32, z: -40});
+scene.add(plato3);
+
+
+
+//const textura1 = E15({ x: -300, y: 10, z: -20 });
+//scene.add(textura1);
+
+//const textura2 = E15({ x: 280, y: 10, z: 0 });
+//scene.add(textura2);
+
+//const textura3 = E15({ x: 300, y: 10, z: 20 });
+//scene.add(textura3);
+
+
+//VINO
+const vino1 = E16({ x: -100, y: 30, z: -50 });
+scene.add(vino1);
+
+const vino2 = E16({ x: -80, y: 30, z: -50 });
+scene.add(vino2);
+
+const vino3 = E16({ x: -20, y: 30, z: -50 });
+scene.add(vino3);
+
+const vino4 = E16({ x: 20, y: 30, z: -50 });
+scene.add(vino4);
+
+const vino5 = E16({ x: 80, y: 30, z: -50 });
+scene.add(vino5);
+
+const vino6 = E16({ x: 100, y: 30, z: -50 });
+scene.add(vino6);
+
+
+//🎰🎰Rendering y animación
+    requestAnimationFrame(render);
+    function render() {
+
+    //🪄🪄 Animación - 
+//FLORES
+flor28.rotation.z += 0.1;
+flor29.rotation.z -= 0.1;
+flor30.rotation.z += 0.1;
+flor31.rotation.z -= 0.1;
+flor32.rotation.z += 0.1;
+flor33.rotation.z -= 0.1;
+flor34.rotation.z += 0.1;
+flor35.rotation.z -= 0.1;
+flor36.rotation.z += 0.1;
+flor37.rotation.z -= 0.1;
+flor38.rotation.z += 0.1;
+flor39.rotation.z -= 0.1;
+flor40.rotation.z += 0.1;
+flor41.rotation.z -= 0.1;
+flor42.rotation.z += 0.1;
+flor43.rotation.z -= 0.1;
+flor44.rotation.z += 0.1;
+flor45.rotation.z -= 0.1;
+flor46.rotation.z += 0.1;
+flor47.rotation.z -= 0.1;
+flor48.rotation.z += 0.1;
+flor49.rotation.z -= 0.1;
+flor50.rotation.z += 0.1;
+flor51.rotation.z -= 0.1;
+flor52.rotation.z += 0.1;
+flor53.rotation.z -= 0.1;
+flor54.rotation.z += 0.1;
+flor55.rotation.z -= 0.1;
+flor56.rotation.z += 0.1;
+flor57.rotation.z -= 0.1;
+flor58.rotation.z += 0.1;
+//CALAVERAS
+calaverita12.rotation.y +=0.1;
+calaverita13.rotation.y -=0.1;
+calaverita14.rotation.y +=0.1;
+calaverita15.rotation.y -=0.1;
+calaverita16.rotation.y +=0.1;
+calaverita17.rotation.y -=0.1;
+calaverita18.rotation.y +=0.1;
+calaverita19.rotation.y -=0.1;
+
+calaverita20.rotation.y +=0.1;
+calaverita21.rotation.y -=0.1;
+calaverita22.rotation.y +=0.1;
+calaverita23.rotation.y -=0.1;
+calaverita24.rotation.y +=0.1;
+calaverita25.rotation.y -=0.1;
+calaverita26.rotation.y +=0.1;
+calaverita27.rotation.y -=0.1;
+calaverita28.rotation.y +=0.1;
+calaverita29.rotation.y -=0.1;
+    //🎮🎮Actualización del OrbitControls para generar la suavidad de movimiento
+    controls.update();
+
+    //Llamado para renderizar y volver a llamar a la misma función (render)
+    renderer.render(scene, camera);
+    requestAnimationFrame(render);
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <title>veladora</title> 
+</head>
+<body>
+    
+<canvas id="myCanvas">
+    <!--El elemento HTML canvas se puede utilizar para dibujar gráficos a través de 
+        secuencias de comandos (por lo general JavaScript ).-->
+</canvas>
+
+<!-- Aquí va todo el código de three.js -->
+<!-- script type="importmap" importa las librerías necesarias para three.js-->
+<script type="importmap"> 
+    {
+        "imports":{
+            "three": "./js/three.module.js",
+            "three/OrbitControls": "./js/OrbitControls.js" 
+        }
+}
+</script>
+<script type="module"> 
+//🗃️🗃️ Mandar llamar a la librería
+    import * as THREE from 'three'; 
+    import {OrbitControls} from 'three/OrbitControls';
+    console.log(OrbitControls);
+import {RoundedBoxGeometry} from "./js/RoundedBoxGeometry.js"
+//🕹️🕹️ Renderer - Realiza una conexión entre el código y el canvas
+    var renderer = new THREE.WebGLRenderer({
+    canvas: document.getElementById('myCanvas'), antialias: true,
+    });
+    renderer.setPixelRatio(window.decivePixelRatio);
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setClearColor(0x009ee8);
+    
+
+
+// 🎬 Creando nueva escena - Es el espacio donde se colocan los objetos
+    var scene = new THREE.Scene();
+
+//🎥🎥 Agregar una cámara de perspectiva
+    var camera = new THREE.PerspectiveCamera(70,window.innerWidth / window.innerHeight,0.1,2000
+      );
+    scene.add(camera);
+
+    // Evento para redimensionar el canvas 
+    // Sizes: objeto donde se toman los tamaños interiores 'inner' de la ventana.
+
+    const sizes = {
+        width: window.innerWidth,
+        height: window.innerHeight,
+    };
+
+    // Tomando el 'canvas' mediante el id 'myCanvas' del HTML para cambiar sus dimensiones
+
+    const canvas = document.getElementById('myCanvas');
+
+    // Evento que se ejecutara al redimensionar 'resize' nuestra ventana
+
+    window.addEventListener('resize' , () => {
+
+    //Actualizando los valores del objeto 'sizes' con las medidas internas de la ventana
+
+    sizes.width = window.innerWidth;
+    sizes.height = window.innerHeight;
+
+    // Actualizacion de los valores en la cámara como la relación-aspecto y la 
+    // matriz de proyección 
+
+    camera.aspect = sizes.width / sizes.height;
+    camera.updateProjectionMatrix();
+
+    // Aplicando al render el nuevo tamaño del 'viewport'
+    renderer.setSize(sizes.width, sizes.height);
+    });
+
+
+    //Settings de la cámara
+    camera.position.set(0, 4, 10);
+
+    // Añadiendo los OrbitControls
+    var controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+
+    var gridHelper = new THREE.GridHelper(50,50,25);
+    scene.add (gridHelper);
+
+    var helper= new THREE.PolarGridHelper(20,16,20,64);
+    // scene.add(helper);
+
+    var axesHelper = new THREE.AxesHelper(500);
+    scene.add (axesHelper);
+
+   //LUCES
+     var ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+     scene.add(ambientLight);
+
+     var light = new THREE.DirectionalLight(0xffffff, 1);
+ light.position.set(10, 10, 10);
+ scene.add(light);
+    
+
+    
+
+// Espacio para colocar los objetos
+
+//BASE
+
+var geometry01 = new THREE.BoxGeometry (80,0.5,80);
+var material01 = new THREE.MeshLambertMaterial({color:0xff0000, side: THREE.DoubleSide});
+var mesh01 = new THREE.Mesh(geometry01,material01);
+//scene.add(mesh01);
+mesh01.position.set(5,-5,0);
+
+
+//Anillo plano contorno del vaso 
+var geometry1A = new THREE.RingGeometry(0.4, 0.6, 64);
+var material1A = new THREE.MeshStandardMaterial({
+  color: 0xffd700,
+  side: THREE.DoubleSide,
+});
+var anilloPlano = new THREE.Mesh(geometry1A, material1A);
+anilloPlano.position.set(0, 0.76, 0); 
+anilloPlano.rotation.set(4.71, 0, 0); 
+scene.add(anilloPlano);
+
+//circuloplano el agua
+var geometry2A = new THREE.CircleGeometry(1, 64); 
+var texture = new THREE.TextureLoader().load("./assets/agua.jpg");
+var material2A = new THREE.MeshLambertMaterial({map:texture});
+var circuloPlano = new THREE.Mesh(geometry2A, material2A);
+circuloPlano.rotation.set(4.71, 0, 0);
+circuloPlano.position.set(0, 0.77, 0); 
+circuloPlano.scale.set(0.5, 0.5, 0.5); 
+//scene.add(circuloPlano);
+
+// cilindro forma del vaso
+var geometry3A = new THREE.CylinderGeometry(0.6, 0.6, 1.5, 64, 1,); 
+var material3A = new THREE.MeshStandardMaterial({color: 0xf5c6aa, side: THREE.DoubleSide});
+var cilindro = new THREE.Mesh(geometry3A, material3A);
+cilindro.position.set(0, 0., 0); 
+scene.add(cilindro);
+
+
+//cono representa el fuego
+var geometry4A = new THREE.ConeGeometry (2,4,8);
+var material4A = new THREE.MeshLambertMaterial({color: 0xFFF52D, side: THREE.DoubleSide});
+var cono = new THREE.Mesh(geometry4A,material4A);
+scene.add(cono);
+cono.position.set(0,0.9,0);
+//cono.rotation.set(0,0,0.785);
+cono.scale.set(0.1,0.3,0.1);
+
+var vela = new THREE.Group();
+vela.add(anilloPlano, cilindro, cono);
+scene.add(vela);
+vela.position.set(2,2,2);
+
+
+var vela2 = vela.clone();
+//scene.add(vela2);
+vela2.position.set(0,4,0);
+//vela2.rotation.set(0,0.785,0);
+
+
+
+
+
+
+
+//🎰🎰Rendering y animación
+    requestAnimationFrame(render);
+    function render() {
+
+    //🪄🪄 Animación - 
+
+
+    //🎮🎮Actualización del OrbitControls para generar la suavidad de movimiento
+    controls.update();
+
+    //Llamado para renderizar y volver a llamar a la misma función (render)
+    renderer.render(scene, camera);
+    requestAnimationFrame(render);
+    }
+</script>
+</body>
+</html>
